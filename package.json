@@ -29,7 +29,8 @@
       "onLanguage:html-torx",
       "onLanguage:xml-torx",
       "onLanguage:json-torx",
-      "onLanguage:sql-torx"
+      "onLanguage:sql-torx",
+      "onLanguage:yaml-torx"
    ],
    "contributes": {
       "languages": [
@@ -91,6 +92,17 @@
             ],
             "aliases": [
                "SQL (Torx)"
+            ],
+            "configuration": "./language-configuration.json"
+         },
+         {
+            "id": "yaml-torx",
+            "extensions": [
+               ".yaml.torx",
+               ".yml.torx"
+            ],
+            "aliases": [
+               "YAML (Torx)"
             ],
             "configuration": "./language-configuration.json"
          }
@@ -155,6 +167,15 @@
                "meta.embedded.block.torx": "typescript",
                "meta.embedded.expression.torx": "typescript"
             }
+         },
+         {
+            "language": "yaml-torx",
+            "scopeName": "source.yaml.torx",
+            "path": "./syntaxes/yaml-torx.tmLanguage.json",
+            "embeddedLanguages": {
+               "meta.embedded.block.torx": "typescript",
+               "meta.embedded.expression.torx": "typescript"
+            }
          }
       ],
       "snippets": [
@@ -181,6 +202,10 @@
          {
             "language": "sql-torx",
             "path": "./snippets/torx.snippets.json"
+         },
+         {
+            "language": "yaml-torx",
+            "path": "./snippets/torx.snippets.json"
          }
       ],
       "commands": [
@@ -191,6 +216,7 @@
       ]
    },
    "devDependencies": {
+      "@types/node": "^24.19.5",
       "@types/vscode": "^1.46.0",
       "@vscode/vsce": "^4.1.1",
       "tm-grammars": "^1.34.0",
@@ -198,10 +224,11 @@
       "vscode-tmgrammar-test": "^0.1.3"
    },
    "scripts": {
-      "build": "npm run generate && tsc",
-      "test": "vscode-tmgrammar-test -g node_modules/tm-grammars/grammars/xml.json -g node_modules/tm-grammars/grammars/typescript.json -g node_modules/tm-grammars/grammars/html.json -g node_modules/tm-grammars/grammars/html-derivative.json -g node_modules/tm-grammars/grammars/css.json -g node_modules/tm-grammars/grammars/javascript.json -g node_modules/tm-grammars/grammars/json.json -g node_modules/tm-grammars/grammars/sql.json 'test/**/*.torx'",
+      "build": "npm run generate && tsc -p scripts && tsc",
+      "test": "vscode-tmgrammar-test -g node_modules/tm-grammars/grammars/xml.json -g node_modules/tm-grammars/grammars/typescript.json -g node_modules/tm-grammars/grammars/html.json -g node_modules/tm-grammars/grammars/html-derivative.json -g node_modules/tm-grammars/grammars/css.json -g node_modules/tm-grammars/grammars/javascript.json -g node_modules/tm-grammars/grammars/json.json -g node_modules/tm-grammars/grammars/sql.json -g test/grammars/yaml.tmLanguage.json -g test/grammars/yaml-embedded.tmLanguage.json -g test/grammars/yaml-1.2.tmLanguage.json 'test/**/*.torx'",
       "package": "vsce package",
       "vscode:prepublish": "npm run build",
-      "generate": "node scripts/generate-languages.mjs"
+      "generate": "node scripts/generate-languages.mts",
+      "typecheck": "tsc -p scripts && tsc --noEmit"
    }
 }

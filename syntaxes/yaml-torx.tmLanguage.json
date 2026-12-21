@@ -1,0 +1,18 @@
+{
+   "name": "YAML (Torx)",
+   "scopeName": "source.yaml.torx",
+   "injections": {
+      "L:source.yaml.torx - meta.embedded.block.torx - meta.embedded.expression.torx - comment.block.torx": {
+         "patterns": [
+            {
+               "include": "source.torx"
+            }
+         ]
+      }
+   },
+   "patterns": [
+      {
+         "include": "source.yaml.embedded"
+      }
+   ]
+}

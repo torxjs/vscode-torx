@@ -13,11 +13,15 @@ enum Context {
    CloseXmlTag = 9,
 }
 
+/** Indentation carries meaning in these languages, and the formatter indents by brackets, so it would break them. */
+const UNFORMATTED_LANGUAGES = ["yaml-torx"];
+
 export function activate(context: vscode.ExtensionContext): void {
    const { languages } = context.extension.packageJSON.contributes as { languages: { id: string }[] };
    const languageIds = languages.map((language) => language.id);
+   const formattedLanguageIds = languageIds.filter((id) => !UNFORMATTED_LANGUAGES.includes(id));
 
-   const formatter = vscode.languages.registerDocumentFormattingEditProvider(languageIds, {
+   const formatter = vscode.languages.registerDocumentFormattingEditProvider(formattedLanguageIds, {
       provideDocumentFormattingEdits(document, options) {
          return formatDocument(document, options.insertSpaces, options.tabSize);
       },

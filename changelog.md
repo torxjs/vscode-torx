@@ -2,12 +2,13 @@
 
 21 December 2026
 
-- SVG highlighting for `.svg.torx` files, with Torx syntax on top.
+- SVG, HTML, XML, JSON, SQL and YAML highlighting for files such as `page.html.torx`, with Torx syntax on top.
+- YAML templates are not formatted, because their indentation carries meaning.
 - Highlight `@while`, `@try`, `catch`, `finally` and optional chaining.
 - Highlight escaped `@@` separately from other Torx syntax.
 - Comment shortcuts use TypeScript comments inside code blocks.
--  Angle brackets are no longer colored as bracket pairs.
--  Requires VS Code 1.46 or later.
+- Angle brackets are no longer colored as bracket pairs.
+- Requires VS Code 1.46 or later.
 
 ## 1.0.2
 

@@ -1,0 +1,52 @@
+@/ SYNTAX TEST "source.yaml.torx" "Torx on top of YAML"
+
+# comment
+name: @name
+@/     ^^^^ variable.other.readwrite.torx
+title: "Hi @user.name"
+@/<----- entity.name.tag.yaml
+@/      ^^ string.quoted.double.yaml
+@/          ^^^^ variable.other.readwrite.torx
+image: app:@version
+note: it's @(count + 1) items
+@/         ^^ keyword.control.torx
+@/           ^^^^^ variable.other.readwrite.ts
+@/                      ^^^^^ string.unquoted.plain.out.yaml
+services:
+   @for (const service of services) {
+@/ ^^^^ keyword.control.torx
+@/       ^^^^^ storage.type.ts
+   @service.id:
+      port: @service.port
+@/    ^^^^ entity.name.tag.yaml
+@/           ^^^^^^^ variable.other.readwrite.torx
+@/                   ^^^^ variable.other.property.torx
+      ports: ["80:80", @service.port]
+      enabled: true
+@/             ^^^^ constant.language.boolean.yaml
+   }
+@if (debug) {
+@/<--- keyword.control.torx
+@/          ^ keyword.control.torx
+debug: true
+} else {
+@/<- keyword.control.torx
+@/^^^^ keyword.control.torx
+level: 3
+@/     ^ constant.numeric.integer.decimal.yaml
+}
+steps:
+@/<----- entity.name.tag.yaml
+   - run: npm test
+@/   ^^^ entity.name.tag.yaml
+   - run: |
+        echo @name: hello
+@/      ^^^^ string.unquoted.block.yaml
+@/            ^^^^ variable.other.readwrite.torx
+        @if (loud) {
+@/      ^^^ keyword.control.torx
+        echo done
+        }
+   - &anchor last: { a: 1 }
+end: 1
+@/   ^ constant.numeric.integer.decimal.yaml

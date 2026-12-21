@@ -21,6 +21,8 @@ Name a template after the file it creates, and the editor highlights that langua
 | `*.xml.torx`  | XML and Torx            |
 | `*.json.torx` | JSON and Torx           |
 | `*.sql.torx`  | SQL and Torx            |
+| `*.yaml.torx` | YAML and Torx           |
+| `*.yml.torx`  | YAML and Torx           |
 | `*.torx`      | General markup and Torx |
 
 To add another file type, add it to `languages.json` and run `npm run generate`.

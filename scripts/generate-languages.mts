@@ -4,6 +4,26 @@
  */
 import { readFile, writeFile } from "node:fs/promises";
 
+/** One entry in languages.json: a file type that Torx is layered on top of. */
+interface HostLanguage {
+   id: string;
+   name: string;
+   /** Scope the Torx version is named after, so color themes treat it like the original. */
+   scope: string;
+   /** Scope of the VS Code grammar that highlights everything except Torx. */
+   grammar: string;
+   /** File extensions, when they differ from the id. */
+   extensions?: string[];
+   embeddedLanguages?: Record<string, string>;
+   /** Extra grammar rules, tried before the VS Code grammar. */
+   patterns?: object[];
+}
+
+interface Manifest {
+   activationEvents: string[];
+   contributes: object;
+}
+
 const root = new URL("../", import.meta.url);
 
 const TORX_LANGUAGES = {
@@ -11,13 +31,23 @@ const TORX_LANGUAGES = {
    "meta.embedded.expression.torx": "typescript",
 };
 
-const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
-const writeJson = (path, value) => writeFile(new URL(path, root), JSON.stringify(value, null, 3) + "\n");
+async function readJson<T>(path: string): Promise<T> {
+   const text = await readFile(new URL(path, root), "utf8");
 
-const grammarPath = (language) => `./syntaxes/${language.id}-torx.tmLanguage.json`;
-const scopeName = (language) => `${language.scope}.torx`;
+   return JSON.parse(text) as T;
+}
 
-function createGrammar(language) {
+async function writeJson(path: string, value: object): Promise<void> {
+   const text = JSON.stringify(value, null, 3) + "\n";
+
+   await writeFile(new URL(path, root), text);
+}
+
+const grammarPath = (language: HostLanguage) => `./syntaxes/${language.id}-torx.tmLanguage.json`;
+const scopeName = (language: HostLanguage) => `${language.scope}.torx`;
+const hostExtensions = (language: HostLanguage) => language.extensions ?? [`.${language.id}`];
+
+function createGrammar(language: HostLanguage) {
    // Torx rules win over the host language, except inside TypeScript and Torx comments.
    const selector = [
       `L:${scopeName(language)}`,
@@ -36,7 +66,7 @@ function createGrammar(language) {
    };
 }
 
-function createContributions(languages) {
+function createContributions(languages: HostLanguage[]) {
    const languageIds = ["torx", ...languages.map((language) => `${language.id}-torx`)];
 
    return {
@@ -51,7 +81,7 @@ function createContributions(languages) {
          },
          ...languages.map((language) => ({
             id: `${language.id}-torx`,
-            extensions: [`.${language.id}.torx`],
+            extensions: hostExtensions(language).map((extension) => `${extension}.torx`),
             aliases: [`${language.name} (Torx)`],
             configuration: "./language-configuration.json",
          })),
@@ -80,8 +110,8 @@ function createContributions(languages) {
    };
 }
 
-const languages = await readJson("languages.json");
-const manifest = await readJson("package.json");
+const languages = await readJson<HostLanguage[]>("languages.json");
+const manifest = await readJson<Manifest>("package.json");
 const { activationEvents, ...contributions } = createContributions(languages);
 
 manifest.activationEvents = activationEvents;

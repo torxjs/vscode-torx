@@ -59,5 +59,16 @@
             "end": "\""
          }
       ]
+   },
+   {
+      "id": "yaml",
+      "name": "YAML",
+      "comment": "The main YAML grammar rejects lines that start with @. The embedded one allows other languages between lines.",
+      "extensions": [
+         ".yaml",
+         ".yml"
+      ],
+      "scope": "source.yaml",
+      "grammar": "source.yaml.embedded"
    }
 ]
