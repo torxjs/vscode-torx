@@ -13,40 +13,40 @@ note: it's @(count + 1) items
 @/           ^^^^^ variable.other.readwrite.ts
 @/                      ^^^^^ string.unquoted.plain.out.yaml
 services:
-@for (const service of services) {
-   @/ ^^^^ keyword.control.torx
-   @/       ^^^^^ storage.type.ts
+   @for (const service of services) {
+@/ ^^^^ keyword.control.torx
+@/       ^^^^^ storage.type.ts
    @service.id:
-   port: @service.port
-   @/    ^^^^ entity.name.tag.yaml
-   @/           ^^^^^^^ variable.other.object.ts
-   @/                   ^^^^ variable.other.property.ts
-   ports: ["80:80", @service.port]
-   enabled: true
-   @/             ^^^^ constant.language.boolean.yaml
-}
+      port: @service.port
+@/    ^^^^ entity.name.tag.yaml
+@/           ^^^^^^^ variable.other.object.ts
+@/                   ^^^^ variable.other.property.ts
+      ports: ["80:80", @service.port]
+      enabled: true
+@/             ^^^^ constant.language.boolean.yaml
+   }
 @if (debug) {
-   @/<--- keyword.control.torx
-   @/          ^ keyword.control.torx
-   debug: true
+@/<--- keyword.control.torx
+@/          ^ keyword.control.torx
+debug: true
 } else {
-   @/<- keyword.control.torx
-   @/^^^^ keyword.control.torx
-   level: 3
-   @/     ^ constant.numeric.integer.decimal.yaml
+@/<- keyword.control.torx
+@/^^^^ keyword.control.torx
+level: 3
+@/     ^ constant.numeric.integer.decimal.yaml
 }
 steps:
 @/<----- entity.name.tag.yaml
-- run: npm test
+   - run: npm test
 @/   ^^^ entity.name.tag.yaml
-- run: |
-echo @name: hello
+   - run: |
+        echo @name: hello
 @/      ^^^^ string.unquoted.block.yaml
 @/            ^^^^ variable.other.readwrite.ts
-@if (loud) {
-   @/      ^^^ keyword.control.torx
-   echo done
-}
-- &anchor last: { a: 1 }
+        @if (loud) {
+@/      ^^^ keyword.control.torx
+        echo done
+        }
+   - &anchor last: { a: 1 }
 end: 1
 @/   ^ constant.numeric.integer.decimal.yaml
