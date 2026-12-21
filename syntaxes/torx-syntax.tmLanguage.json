@@ -1,0 +1,155 @@
+{
+   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+   "name": "Torx Syntax",
+   "scopeName": "source.torx",
+   "patterns": [
+      { "include": "#escape" },
+      { "include": "#line-comment" },
+      { "include": "#block-comment" },
+      { "include": "#code-block" },
+      { "include": "#explicit-expression" },
+      { "include": "#function-block" },
+      { "include": "#control-block" },
+      { "include": "#implicit-expression" },
+      { "include": "#illegal" }
+   ],
+   "repository": {
+      "escape": {
+         "name": "constant.character.escape.torx",
+         "match": "@@"
+      },
+      "line-comment": {
+         "name": "comment.line.torx",
+         "match": "(@/).*",
+         "captures": {
+            "1": { "name": "punctuation.definition.comment.torx" }
+         }
+      },
+      "block-comment": {
+         "name": "comment.block.torx",
+         "begin": "@\\*",
+         "end": "\\*@",
+         "captures": {
+            "0": { "name": "punctuation.definition.comment.torx" }
+         },
+         "patterns": [{ "include": "#block-comment" }]
+      },
+      "code-block": {
+         "begin": "@\\{",
+         "end": "\\}",
+         "captures": {
+            "0": { "name": "keyword.control.torx" }
+         },
+         "contentName": "meta.embedded.block.torx",
+         "patterns": [{ "include": "source.ts" }]
+      },
+      "explicit-expression": {
+         "begin": "@\\(",
+         "end": "\\)",
+         "captures": {
+            "0": { "name": "keyword.control.torx" }
+         },
+         "contentName": "meta.embedded.expression.torx",
+         "patterns": [{ "include": "source.ts" }]
+      },
+      "function-block": {
+         "begin": "(@function)\\s+([A-Za-z_$][\\w$]*)",
+         "beginCaptures": {
+            "1": { "name": "keyword.control.torx" },
+            "2": { "name": "entity.name.function.torx" }
+         },
+         "end": "(?<=\\})",
+         "patterns": [{ "include": "#function-parameters" }, { "include": "#block-body" }]
+      },
+      "function-parameters": {
+         "name": "meta.embedded.expression.torx",
+         "begin": "(?=\\()",
+         "end": "(?<=\\))",
+         "patterns": [{ "include": "source.ts#function-parameters" }]
+      },
+      "control-block": {
+         "comment": "Stays open after a closing bracket when else, catch or finally follows on the same or the next line.",
+         "begin": "@(?:if|for|while|try)\\b",
+         "beginCaptures": {
+            "0": { "name": "keyword.control.torx" }
+         },
+         "end": "(?<=\\})(?!\\s*$)(?!\\s*(?:else|catch|finally)\\b)|^(?!\\s*(?:else|catch|finally|\\{))",
+         "patterns": [
+            {
+               "name": "keyword.control.torx",
+               "match": "\\b(?:else\\s+if|else|catch|finally)\\b"
+            },
+            { "include": "#parentheses" },
+            { "include": "#block-body" }
+         ]
+      },
+      "block-body": {
+         "begin": "\\{",
+         "end": "\\}",
+         "captures": {
+            "0": { "name": "keyword.control.torx" }
+         },
+         "patterns": [{ "include": "$base" }, { "include": "#text-brackets" }]
+      },
+      "text-brackets": {
+         "comment": "Brackets in template text, such as CSS rules, must not close the surrounding block.",
+         "begin": "\\{",
+         "end": "\\}",
+         "patterns": [{ "include": "$base" }, { "include": "#text-brackets" }]
+      },
+      "implicit-expression": {
+         "name": "meta.embedded.expression.torx",
+         "begin": "@(?=[A-Za-z_$])",
+         "beginCaptures": {
+            "0": { "name": "keyword.control.torx" }
+         },
+         "end": "(?<=[\\w$)\\]])(?!\\?\\.[A-Za-z_$(\\[]|\\.[A-Za-z_$]|[(\\[])",
+         "patterns": [
+            {
+               "name": "keyword.control.torx",
+               "match": "(?<=@)include(?=\\()"
+            },
+            {
+               "name": "entity.name.function.torx",
+               "match": "[A-Za-z_$][\\w$]*(?=(?:\\?\\.)?\\()"
+            },
+            {
+               "name": "variable.other.property.torx",
+               "match": "(?<=\\.)[A-Za-z_$][\\w$]*"
+            },
+            {
+               "name": "variable.other.readwrite.torx",
+               "match": "[A-Za-z_$][\\w$]*"
+            },
+            {
+               "name": "punctuation.accessor.torx",
+               "match": "\\?\\.|\\."
+            },
+            { "include": "#parentheses" },
+            { "include": "#square-brackets" }
+         ]
+      },
+      "parentheses": {
+         "name": "meta.embedded.expression.torx",
+         "begin": "\\(",
+         "end": "\\)",
+         "captures": {
+            "0": { "name": "meta.brace.round.torx" }
+         },
+         "patterns": [{ "include": "source.ts" }]
+      },
+      "square-brackets": {
+         "name": "meta.embedded.expression.torx",
+         "begin": "\\[",
+         "end": "\\]",
+         "captures": {
+            "0": { "name": "meta.brace.square.torx" }
+         },
+         "patterns": [{ "include": "source.ts" }]
+      },
+      "illegal": {
+         "name": "invalid.illegal.unexpected-token.torx",
+         "match": "@"
+      }
+   }
+}

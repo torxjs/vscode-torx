@@ -5,8 +5,11 @@
 .vscode
 
 # Configuration
-/src
+src/**
+test/**
+scripts/**
+languages.json
 .gitignore
-.tsconfig
+tsconfig.json
 .prettierrc
 .package-lock.json

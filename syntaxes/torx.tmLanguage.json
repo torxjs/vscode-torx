@@ -3,43 +3,12 @@
    "name": "Torx",
    "scopeName": "text.torx",
    "injections": {
-      "L:text.torx": {
+      "L:text.torx - meta.embedded.block.torx - meta.embedded.expression.torx - comment.block.torx": {
          "patterns": [
             {
-               "include": "#torx-escape-entity"
-            },
-            {
-               "include": "#torx-line-comment"
-            },
-            {
-               "include": "#torx-block-comment"
+               "include": "source.torx"
             }
-         ],
-         "repository": {
-            "torx-escape-entity": {
-               "match": "\\@\\@",
-               "name": "keyword.control.torx"
-            },
-            "torx-line-comment": {
-               "match": "\\@/.*",
-               "captures": {
-                  "0": {
-                     "name": "punctuation.definition.comment.torx"
-                  }
-               },
-               "name": "comment.line.torx"
-            },
-            "torx-block-comment": {
-               "begin": "\\@\\*",
-               "captures": {
-                  "0": {
-                     "name": "punctuation.definition.comment.torx"
-                  }
-               },
-               "end": "\\*\\@",
-               "name": "comment.block.torx"
-            }
-         }
+         ]
       }
    },
    "patterns": [
@@ -48,195 +17,9 @@
       },
       {
          "include": "#json"
-      },
-      {
-         "include": "#torx"
       }
    ],
    "repository": {
-      "torx": {
-         "patterns": [
-            {
-               "include": "#torx-code-block"
-            },
-            {
-               "include": "#torx-for"
-            },
-            {
-               "include": "#torx-if"
-            },
-            {
-               "include": "#torx-function"
-            },
-            {
-               "include": "#torx-include"
-            },
-            {
-               "include": "#torx-explicit-expression"
-            },
-            {
-               "include": "#torx-implicit-expression"
-            },
-            {
-               "include": "#torx-illegal"
-            }
-         ],
-         "repository": {
-            "torx-code-block": {
-               "begin": "\\@\\{",
-               "captures": {
-                  "0": {
-                     "name": "keyword.control.torx"
-                  }
-               },
-               "patterns": [
-                  {
-                     "include": "source.ts"
-                  }
-               ],
-               "end": "\\}"
-            },
-
-            "torx-explicit-expression": {
-               "name": "meta.expression.explicit.torx",
-               "begin": "(\\@)\\(",
-               "captures": {
-                  "0": {
-                     "name": "keyword.control.torx"
-                  }
-               },
-               "patterns": [
-                  {
-                     "include": "source.ts"
-                  }
-               ],
-               "end": "\\)"
-            },
-            "torx-implicit-expression": {
-               "name": "meta.expression.implicit.torx",
-               "match": "(?<!@)@((\\w+)((?=\\.\\w)\\.\\w+)*((?=\\(.*\\))\\(.*\\))?((?=\\[.*\\]).*\\])?)",
-               "captures": {
-                  "0": {
-                     "name": "keyword.control.torx"
-                  },
-                  "1": {
-                     "patterns": [
-                        {
-                           "include": "source.ts"
-                        }
-                     ]
-                  }
-               }
-            },
-            "torx-for": {
-               "begin": "@for\\s*\\((.*)\\)\\s*\\{",
-               "captures": {
-                  "0": {
-                     "name": "keyword.control.torx"
-                  },
-                  "1": {
-                     "patterns": [
-                        {
-                           "include": "source.ts"
-                        }
-                     ]
-                  }
-               },
-               "patterns": [
-                  {
-                     "include": "text.torx"
-                  }
-               ],
-               "end": "\\}(?! else )"
-            },
-            "torx-if": {
-               "begin": "@if\\s*\\((.*)\\)\\s*\\{",
-               "captures": {
-                  "0": {
-                     "name": "keyword.control.torx"
-                  },
-                  "1": {
-                     "patterns": [
-                        {
-                           "include": "source.ts"
-                        }
-                     ]
-                  }
-               },
-               "patterns": [
-                  {
-                     "match": "}\\s*(else if)\\s?(\\(.*\\))\\s*\\{",
-                     "captures": {
-                        "0": {
-                           "name": "keyword.control.torx"
-                        },
-                        "2": {
-                           "patterns": [
-                              {
-                                 "include": "source.ts"
-                              }
-                           ]
-                        }
-                     }
-                  },
-                  {
-                     "match": "}\\s*else\\s*\\{",
-                     "name": "keyword.control.torx"
-                  },
-                  {
-                     "include": "text.torx"
-                  }
-               ],
-               "end": "\\}(?! else )"
-            },
-            "torx-function": {
-               "begin": "\\@function\\s(\\w+\\s?\\(.*\\))\\s*\\{",
-               "captures": {
-                  "0": {
-                     "name": "keyword.control.torx"
-                  },
-                  "1": {
-                     "patterns": [
-                        {
-                           "include": "source.js#function-name"
-                        },
-                        {
-                           "include": "source.js#function-body"
-                        }
-                     ]
-                  }
-               },
-               "end": "\\}",
-               "patterns": [
-                  {
-                     "include": "text.torx"
-                  }
-               ]
-            },
-            "torx-include": {
-               "begin": "(@include\\()",
-               "captures": {
-                  "0": {
-                     "name": "keyword.control.torx"
-                  }
-               },
-               "patterns": [
-                  {
-                     "include": "source.ts"
-                  }
-               ],
-               "end": "(\\))"
-            },
-            "torx-illegal": {
-               "match": "(\\@)[^\\w]",
-               "captures": {
-                  "1": {
-                     "name": "invalid.illegal.bad-entity.torx"
-                  }
-               }
-            }
-         }
-      },
       "xml": {
          "patterns": [
             {
@@ -278,12 +61,7 @@
                      "name": "punctuation.definition.tag.xml"
                   },
                   "1": {
-                     "name": "entity.name.tag.xml",
-                     "patterns": [
-                        {
-                           "include": "#torx"
-                        }
-                     ]
+                     "name": "entity.name.tag.xml"
                   }
                },
                "end": "[\\/?]?>",
@@ -294,23 +72,11 @@
                },
                "patterns": [
                   {
-                     "include": "#torx"
-                  },
-                  {
                      "include": "#string"
                   },
                   {
-                     "match": "([^\\s]+?)[=\\s]?",
-                     "captures": {
-                        "1": {
-                           "name": "support.type.object.html-attribute",
-                           "patterns": [
-                              {
-                                 "include": "#torx"
-                              }
-                           ]
-                        }
-                     }
+                     "name": "support.type.object.html-attribute",
+                     "match": "[^\\s=@\"'<>/]+"
                   }
                ]
             },
@@ -335,9 +101,6 @@
                "begin": "\\{",
                "end": "\\}",
                "patterns": [
-                  {
-                     "include": "#torx"
-                  },
                   {
                      "include": "#json-comment"
                   },
@@ -380,12 +143,7 @@
                   "0": {
                      "name": "punctuation.definition.string.end.text"
                   }
-               },
-               "patterns": [
-                  {
-                     "include": "#torx"
-                  }
-               ]
+               }
             },
             {
                "name": "string.quoted.double.text",
@@ -400,12 +158,7 @@
                   "0": {
                      "name": "punctuation.definition.string.end.text"
                   }
-               },
-               "patterns": [
-                  {
-                     "include": "#torx"
-                  }
-               ]
+               }
             }
          ]
       },

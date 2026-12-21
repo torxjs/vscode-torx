@@ -1,0 +1,30 @@
+{
+   "name": "JSON (Torx)",
+   "scopeName": "source.json.torx",
+   "injections": {
+      "L:source.json.torx - meta.embedded.block.torx - meta.embedded.expression.torx - comment.block.torx": {
+         "patterns": [
+            {
+               "include": "source.torx"
+            }
+         ]
+      }
+   },
+   "patterns": [
+      {
+         "comment": "Property names inside a Torx block, where the JSON grammar expects only values.",
+         "name": "string.json support.type.property-name.json",
+         "begin": "\"(?=(?:[^\"\\\\]|\\\\.)*\"\\s*:)",
+         "end": "\"",
+         "patterns": [
+            {
+               "match": "\\\\.",
+               "name": "constant.character.escape.json"
+            }
+         ]
+      },
+      {
+         "include": "source.json"
+      }
+   ]
+}

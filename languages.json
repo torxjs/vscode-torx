@@ -1,0 +1,63 @@
+[
+   {
+      "id": "svg",
+      "name": "SVG",
+      "scope": "text.xml.svg",
+      "grammar": "text.xml"
+   },
+   {
+      "id": "html",
+      "name": "HTML",
+      "scope": "text.html",
+      "grammar": "text.html.derivative",
+      "embeddedLanguages": {
+         "source.css": "css",
+         "source.js": "javascript"
+      }
+   },
+   {
+      "id": "xml",
+      "name": "XML",
+      "scope": "text.xml",
+      "grammar": "text.xml"
+   },
+   {
+      "id": "json",
+      "name": "JSON",
+      "scope": "source.json",
+      "grammar": "source.json",
+      "patterns": [
+         {
+            "comment": "Property names inside a Torx block, where the JSON grammar expects only values.",
+            "name": "string.json support.type.property-name.json",
+            "begin": "\"(?=(?:[^\"\\\\]|\\\\.)*\"\\s*:)",
+            "end": "\"",
+            "patterns": [
+               {
+                  "match": "\\\\.",
+                  "name": "constant.character.escape.json"
+               }
+            ]
+         }
+      ]
+   },
+   {
+      "id": "sql",
+      "name": "SQL",
+      "scope": "source.sql",
+      "grammar": "source.sql",
+      "patterns": [
+         {
+            "comment": "The SQL grammar matches a quoted string in one piece, which leaves no room for Torx inside it.",
+            "name": "string.quoted.single.sql",
+            "begin": "'",
+            "end": "'"
+         },
+         {
+            "name": "string.quoted.double.sql",
+            "begin": "\"",
+            "end": "\""
+         }
+      ]
+   }
+]

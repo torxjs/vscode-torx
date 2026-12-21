@@ -1,0 +1,29 @@
+{
+   "name": "SQL (Torx)",
+   "scopeName": "source.sql.torx",
+   "injections": {
+      "L:source.sql.torx - meta.embedded.block.torx - meta.embedded.expression.torx - comment.block.torx": {
+         "patterns": [
+            {
+               "include": "source.torx"
+            }
+         ]
+      }
+   },
+   "patterns": [
+      {
+         "comment": "The SQL grammar matches a quoted string in one piece, which leaves no room for Torx inside it.",
+         "name": "string.quoted.single.sql",
+         "begin": "'",
+         "end": "'"
+      },
+      {
+         "name": "string.quoted.double.sql",
+         "begin": "\"",
+         "end": "\""
+      },
+      {
+         "include": "source.sql"
+      }
+   ]
+}

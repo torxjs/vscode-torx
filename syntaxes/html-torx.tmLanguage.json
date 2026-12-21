@@ -1,0 +1,18 @@
+{
+   "name": "HTML (Torx)",
+   "scopeName": "text.html.torx",
+   "injections": {
+      "L:text.html.torx - meta.embedded.block.torx - meta.embedded.expression.torx - comment.block.torx": {
+         "patterns": [
+            {
+               "include": "source.torx"
+            }
+         ]
+      }
+   },
+   "patterns": [
+      {
+         "include": "text.html.derivative"
+      }
+   ]
+}

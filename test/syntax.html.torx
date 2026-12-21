@@ -1,0 +1,33 @@
+@/ SYNTAX TEST "text.html.torx" "Torx on top of HTML"
+
+<!doctype html>
+<style>
+   @if (dark) {
+      .card { color: @theme.text; }
+@/                    ^^^^^ variable.other.readwrite.torx
+@/                          ^^^^ variable.other.property.torx
+   }
+   @@media print { a { color: red } }
+@/ ^^ constant.character.escape.torx
+@/                            ^^^ support.constant.color.w3c-standard-color-name.css
+</style>
+<ul class="list @tone">
+@/  ^^^^^ entity.other.attribute-name.html
+@/               ^^^^ variable.other.readwrite.torx
+   @for (const item of items) {
+      <li data-id="@item.id">@item.name</li>
+@/     ^^ entity.name.tag.html
+@/                  ^^^^ variable.other.readwrite.torx
+@/                                 ^^^^ variable.other.property.torx
+   }
+</ul>
+<script>
+   const user = @(JSON.stringify(user));
+@/ ^^^^^ storage.type.js
+@/              ^^ keyword.control.torx
+@/                     ^^^^^^^^^ entity.name.function.ts
+   const after = 1;
+@/       ^^^^^ variable.other.constant.js
+</script>
+<p>end</p>
+@/<~- entity.name.tag.html

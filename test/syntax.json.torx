@@ -1,0 +1,25 @@
+@/ SYNTAX TEST "source.json.torx" "Torx on top of JSON"
+
+{
+   "name": "@name",
+@/  ^^^^ support.type.property-name.json
+@/           ^^^^ variable.other.readwrite.torx
+   "count": @items.length,
+@/           ^^^^^ variable.other.readwrite.torx
+   "items": [
+      @for (const item of items) {
+         { "id": @item.id, "ok": true },
+@/          ^^ support.type.property-name.json
+@/                ^^^^ variable.other.readwrite.torx
+@/                               ^^^^ constant.language.json
+      }
+   ],
+   @if (author) {
+      "author": "@author",
+@/     ^^^^^^ support.type.property-name.json
+@/                ^^^^^^ variable.other.readwrite.torx
+   }
+   "end": 1
+@/  ^^^ support.type.property-name.json
+@/        ^ constant.numeric.json
+}

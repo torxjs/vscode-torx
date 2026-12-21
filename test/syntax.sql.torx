@@ -1,0 +1,17 @@
+@/ SYNTAX TEST "source.sql.torx" "Torx on top of SQL"
+
+SELECT id, name FROM @table
+@/<------ keyword.other.DML.sql
+@/                    ^^^^^ variable.other.readwrite.torx
+WHERE total < @(limit * 2) AND name = '@name'
+@/            ^^ keyword.control.torx
+@/              ^^^^^ variable.other.readwrite.ts
+@/                                      ^^^^ string.quoted.single.sql variable.other.readwrite.torx
+@if (sort) {
+   ORDER BY @sort
+@/ ^^^^^ keyword.other.DML.sql
+@/           ^^^^ variable.other.readwrite.torx
+}
+LIMIT 10; -- done
+@/    ^^ constant.numeric.sql
+@/           ^^^^ comment.line.double-dash.sql

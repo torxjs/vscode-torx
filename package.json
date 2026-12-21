@@ -2,11 +2,11 @@
    "name": "torx",
    "displayName": "Torx",
    "description": "Torx syntax and snippets.",
-   "version": "1.0.2",
+   "version": "1.1.0",
    "publisher": "slulego",
    "license": "MIT",
    "engines": {
-      "vscode": "^1.14.0"
+      "vscode": "^1.46.0"
    },
    "categories": [
       "Programming Languages",
@@ -24,7 +24,12 @@
    },
    "main": "dist/extension.js",
    "activationEvents": [
-      "onLanguage:torx"
+      "onLanguage:torx",
+      "onLanguage:svg-torx",
+      "onLanguage:html-torx",
+      "onLanguage:xml-torx",
+      "onLanguage:json-torx",
+      "onLanguage:sql-torx"
    ],
    "contributes": {
       "languages": [
@@ -38,18 +43,143 @@
                "torx"
             ],
             "configuration": "./language-configuration.json"
+         },
+         {
+            "id": "svg-torx",
+            "extensions": [
+               ".svg.torx"
+            ],
+            "aliases": [
+               "SVG (Torx)"
+            ],
+            "configuration": "./language-configuration.json"
+         },
+         {
+            "id": "html-torx",
+            "extensions": [
+               ".html.torx"
+            ],
+            "aliases": [
+               "HTML (Torx)"
+            ],
+            "configuration": "./language-configuration.json"
+         },
+         {
+            "id": "xml-torx",
+            "extensions": [
+               ".xml.torx"
+            ],
+            "aliases": [
+               "XML (Torx)"
+            ],
+            "configuration": "./language-configuration.json"
+         },
+         {
+            "id": "json-torx",
+            "extensions": [
+               ".json.torx"
+            ],
+            "aliases": [
+               "JSON (Torx)"
+            ],
+            "configuration": "./language-configuration.json"
+         },
+         {
+            "id": "sql-torx",
+            "extensions": [
+               ".sql.torx"
+            ],
+            "aliases": [
+               "SQL (Torx)"
+            ],
+            "configuration": "./language-configuration.json"
          }
       ],
       "grammars": [
          {
+            "scopeName": "source.torx",
+            "path": "./syntaxes/torx-syntax.tmLanguage.json"
+         },
+         {
             "language": "torx",
             "scopeName": "text.torx",
-            "path": "./syntaxes/torx.tmLanguage.json"
+            "path": "./syntaxes/torx.tmLanguage.json",
+            "embeddedLanguages": {
+               "meta.embedded.block.torx": "typescript",
+               "meta.embedded.expression.torx": "typescript"
+            }
+         },
+         {
+            "language": "svg-torx",
+            "scopeName": "text.xml.svg.torx",
+            "path": "./syntaxes/svg-torx.tmLanguage.json",
+            "embeddedLanguages": {
+               "meta.embedded.block.torx": "typescript",
+               "meta.embedded.expression.torx": "typescript"
+            }
+         },
+         {
+            "language": "html-torx",
+            "scopeName": "text.html.torx",
+            "path": "./syntaxes/html-torx.tmLanguage.json",
+            "embeddedLanguages": {
+               "source.css": "css",
+               "source.js": "javascript",
+               "meta.embedded.block.torx": "typescript",
+               "meta.embedded.expression.torx": "typescript"
+            }
+         },
+         {
+            "language": "xml-torx",
+            "scopeName": "text.xml.torx",
+            "path": "./syntaxes/xml-torx.tmLanguage.json",
+            "embeddedLanguages": {
+               "meta.embedded.block.torx": "typescript",
+               "meta.embedded.expression.torx": "typescript"
+            }
+         },
+         {
+            "language": "json-torx",
+            "scopeName": "source.json.torx",
+            "path": "./syntaxes/json-torx.tmLanguage.json",
+            "embeddedLanguages": {
+               "meta.embedded.block.torx": "typescript",
+               "meta.embedded.expression.torx": "typescript"
+            }
+         },
+         {
+            "language": "sql-torx",
+            "scopeName": "source.sql.torx",
+            "path": "./syntaxes/sql-torx.tmLanguage.json",
+            "embeddedLanguages": {
+               "meta.embedded.block.torx": "typescript",
+               "meta.embedded.expression.torx": "typescript"
+            }
          }
       ],
       "snippets": [
          {
             "language": "torx",
+            "path": "./snippets/torx.snippets.json"
+         },
+         {
+            "language": "svg-torx",
+            "path": "./snippets/torx.snippets.json"
+         },
+         {
+            "language": "html-torx",
+            "path": "./snippets/torx.snippets.json"
+         },
+         {
+            "language": "xml-torx",
+            "path": "./snippets/torx.snippets.json"
+         },
+         {
+            "language": "json-torx",
+            "path": "./snippets/torx.snippets.json"
+         },
+         {
+            "language": "sql-torx",
             "path": "./snippets/torx.snippets.json"
          }
       ],
@@ -61,7 +191,17 @@
       ]
    },
    "devDependencies": {
-      "@types/node": "^16.7.10",
-      "@types/vscode": "^1.14.0"
+      "@types/vscode": "^1.46.0",
+      "@vscode/vsce": "^4.1.1",
+      "tm-grammars": "^1.34.0",
+      "typescript": "^6.0.3",
+      "vscode-tmgrammar-test": "^0.1.3"
+   },
+   "scripts": {
+      "build": "npm run generate && tsc",
+      "test": "vscode-tmgrammar-test -g node_modules/tm-grammars/grammars/xml.json -g node_modules/tm-grammars/grammars/typescript.json -g node_modules/tm-grammars/grammars/html.json -g node_modules/tm-grammars/grammars/html-derivative.json -g node_modules/tm-grammars/grammars/css.json -g node_modules/tm-grammars/grammars/javascript.json -g node_modules/tm-grammars/grammars/json.json -g node_modules/tm-grammars/grammars/sql.json 'test/**/*.torx'",
+      "package": "vsce package",
+      "vscode:prepublish": "npm run build",
+      "generate": "node scripts/generate-languages.mjs"
    }
 }

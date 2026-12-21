@@ -1,0 +1,15 @@
+@/ SYNTAX TEST "text.torx" "Torx in a plain file"
+
+   <a class="@(primary ? 'on' : "")" href="@url">@label</a>
+@/  ^ entity.name.tag.xml
+@/    ^^^^^ support.type.object.html-attribute
+@/                        ^^ string.quoted.single.ts
+@/                                          ^^^ variable.other.readwrite.torx
+@/                                                ^^^^^ variable.other.readwrite.torx
+   @for (const item of items) {
+      { "id": @item.id, "on": true }
+@/       ^^ string.quoted.double.text
+@/             ^^^^ variable.other.readwrite.torx
+@/                            ^^^^ constant.language.json
+   }
+@/ ^ keyword.control.torx

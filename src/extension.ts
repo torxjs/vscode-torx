@@ -13,17 +13,18 @@ enum Context {
    CloseXmlTag = 9,
 }
 
-exports.activate = function () {
-   vscode.languages.registerDocumentFormattingEditProvider("torx", {
-      provideDocumentFormattingEdits(document: vscode.TextDocument) {
-         const activeTextEditor = vscode.window.activeTextEditor;
-         const useSpaces = Boolean(activeTextEditor.options.insertSpaces);
-         const tabSize = Number(activeTextEditor.options.tabSize);
+export function activate(context: vscode.ExtensionContext): void {
+   const { languages } = context.extension.packageJSON.contributes as { languages: { id: string }[] };
+   const languageIds = languages.map((language) => language.id);
 
-         return formatDocument(document, useSpaces, tabSize);
+   const formatter = vscode.languages.registerDocumentFormattingEditProvider(languageIds, {
+      provideDocumentFormattingEdits(document, options) {
+         return formatDocument(document, options.insertSpaces, options.tabSize);
       },
    });
-};
+
+   context.subscriptions.push(formatter);
+}
 
 /**
  * Provide indentation edits
@@ -217,7 +218,7 @@ function getLast(array: any[]): any {
  * Get the string including the matching pair
  * @param text - a string that begins with (, { or [
  */
-function getMatchingPair(text: string): string {
+function getMatchingPair(text: string): string | null {
    const pairs = [
       {
          open: "(",
@@ -266,7 +267,7 @@ function getMatchingPair(text: string): string {
  * Get the string including the matching quotes
  * @param text - a string that begins with ', " or `
  */
-function getMatchingQuotes(text: string): string {
+function getMatchingQuotes(text: string): string | null {
    const quotes = ["'", '"', "`"];
    if (text.length > 0) {
       const quote = quotes.find((q) => q === text[0]);
