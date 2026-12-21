@@ -26,6 +26,8 @@ interface Manifest {
 
 const root = new URL("../", import.meta.url);
 
+const EXTENSION_ID = "slulego.torx";
+
 const TORX_LANGUAGES = {
    "meta.embedded.block.torx": "typescript",
    "meta.embedded.expression.torx": "typescript",
@@ -107,6 +109,11 @@ function createContributions(languages: HostLanguage[]) {
       ],
 
       snippets: languageIds.map((id) => ({ language: id, path: "./snippets/torx.snippets.json" })),
+
+      // Without this, a default formatter set for all files is used here too, and it cannot read Torx.
+      configurationDefaults: Object.fromEntries(
+         languageIds.map((id) => [`[${id}]`, { "editor.defaultFormatter": EXTENSION_ID }]),
+      ),
    };
 }
 
