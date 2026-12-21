@@ -98,7 +98,7 @@ export function formatMarkup(template: string, indentString: string): string {
                      }
                      break;
                   case "<":
-                     const openAttributes = lineTextRemaining.match(/^<[^\!\/\s\<\>]+/);
+                     const openAttributes = lineTextRemaining.match(/^<[^\!\?\/\s\<\>]+/);
                      const closeTag = lineTextRemaining.match(/^<\/[^\s\<\>]+>/);
                      if (openAttributes) {
                         charIndex += openAttributes[0].length - 1;
