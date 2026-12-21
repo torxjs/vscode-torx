@@ -4,8 +4,8 @@
 <style>
    @if (dark) {
       .card { color: @theme.text; }
-@/                    ^^^^^ variable.other.readwrite.torx
-@/                          ^^^^ variable.other.property.torx
+@/                    ^^^^^ variable.other.object.ts
+@/                          ^^^^ variable.other.property.ts
    }
    @@media print { a { color: red } }
 @/ ^^ constant.character.escape.torx
@@ -13,12 +13,12 @@
 </style>
 <ul class="list @tone">
 @/  ^^^^^ entity.other.attribute-name.html
-@/               ^^^^ variable.other.readwrite.torx
+@/               ^^^^ variable.other.readwrite.ts
    @for (const item of items) {
       <li data-id="@item.id">@item.name</li>
 @/     ^^ entity.name.tag.html
-@/                  ^^^^ variable.other.readwrite.torx
-@/                                 ^^^^ variable.other.property.torx
+@/                  ^^^^ variable.other.object.ts
+@/                                 ^^^^ variable.other.property.ts
    }
 </ul>
 <script>

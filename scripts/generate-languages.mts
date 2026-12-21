@@ -33,6 +33,18 @@ const TORX_LANGUAGES = {
    "meta.embedded.expression.torx": "typescript",
 };
 
+/** Colors for names that TypeScript recognizes, the same as VS Code sets for its own TypeScript files. */
+const NAME_SCOPES = {
+   property: ["variable.other.property.ts"],
+   "property.readonly": ["variable.other.constant.property.ts"],
+   variable: ["variable.other.readwrite.ts"],
+   "variable.readonly": ["variable.other.constant.object.ts"],
+   function: ["entity.name.function.ts"],
+   namespace: ["entity.name.type.module.ts"],
+   "variable.defaultLibrary": ["support.variable.ts"],
+   "function.defaultLibrary": ["support.function.ts"],
+};
+
 async function readJson<T>(path: string): Promise<T> {
    const text = await readFile(new URL(path, root), "utf8");
 
@@ -109,6 +121,8 @@ function createContributions(languages: HostLanguage[]) {
       ],
 
       snippets: languageIds.map((id) => ({ language: id, path: "./snippets/torx.snippets.json" })),
+
+      semanticTokenScopes: languageIds.map((id) => ({ language: id, scopes: NAME_SCOPES })),
 
       // Without this, a default formatter set for all files is used here too, and it cannot read Torx.
       configurationDefaults: Object.fromEntries(

@@ -247,14 +247,221 @@
          "[yaml-torx]": {
             "editor.defaultFormatter": "slulego.torx"
          }
-      }
+      },
+      "semanticTokenScopes": [
+         {
+            "language": "torx",
+            "scopes": {
+               "property": [
+                  "variable.other.property.ts"
+               ],
+               "property.readonly": [
+                  "variable.other.constant.property.ts"
+               ],
+               "variable": [
+                  "variable.other.readwrite.ts"
+               ],
+               "variable.readonly": [
+                  "variable.other.constant.object.ts"
+               ],
+               "function": [
+                  "entity.name.function.ts"
+               ],
+               "namespace": [
+                  "entity.name.type.module.ts"
+               ],
+               "variable.defaultLibrary": [
+                  "support.variable.ts"
+               ],
+               "function.defaultLibrary": [
+                  "support.function.ts"
+               ]
+            }
+         },
+         {
+            "language": "svg-torx",
+            "scopes": {
+               "property": [
+                  "variable.other.property.ts"
+               ],
+               "property.readonly": [
+                  "variable.other.constant.property.ts"
+               ],
+               "variable": [
+                  "variable.other.readwrite.ts"
+               ],
+               "variable.readonly": [
+                  "variable.other.constant.object.ts"
+               ],
+               "function": [
+                  "entity.name.function.ts"
+               ],
+               "namespace": [
+                  "entity.name.type.module.ts"
+               ],
+               "variable.defaultLibrary": [
+                  "support.variable.ts"
+               ],
+               "function.defaultLibrary": [
+                  "support.function.ts"
+               ]
+            }
+         },
+         {
+            "language": "html-torx",
+            "scopes": {
+               "property": [
+                  "variable.other.property.ts"
+               ],
+               "property.readonly": [
+                  "variable.other.constant.property.ts"
+               ],
+               "variable": [
+                  "variable.other.readwrite.ts"
+               ],
+               "variable.readonly": [
+                  "variable.other.constant.object.ts"
+               ],
+               "function": [
+                  "entity.name.function.ts"
+               ],
+               "namespace": [
+                  "entity.name.type.module.ts"
+               ],
+               "variable.defaultLibrary": [
+                  "support.variable.ts"
+               ],
+               "function.defaultLibrary": [
+                  "support.function.ts"
+               ]
+            }
+         },
+         {
+            "language": "xml-torx",
+            "scopes": {
+               "property": [
+                  "variable.other.property.ts"
+               ],
+               "property.readonly": [
+                  "variable.other.constant.property.ts"
+               ],
+               "variable": [
+                  "variable.other.readwrite.ts"
+               ],
+               "variable.readonly": [
+                  "variable.other.constant.object.ts"
+               ],
+               "function": [
+                  "entity.name.function.ts"
+               ],
+               "namespace": [
+                  "entity.name.type.module.ts"
+               ],
+               "variable.defaultLibrary": [
+                  "support.variable.ts"
+               ],
+               "function.defaultLibrary": [
+                  "support.function.ts"
+               ]
+            }
+         },
+         {
+            "language": "json-torx",
+            "scopes": {
+               "property": [
+                  "variable.other.property.ts"
+               ],
+               "property.readonly": [
+                  "variable.other.constant.property.ts"
+               ],
+               "variable": [
+                  "variable.other.readwrite.ts"
+               ],
+               "variable.readonly": [
+                  "variable.other.constant.object.ts"
+               ],
+               "function": [
+                  "entity.name.function.ts"
+               ],
+               "namespace": [
+                  "entity.name.type.module.ts"
+               ],
+               "variable.defaultLibrary": [
+                  "support.variable.ts"
+               ],
+               "function.defaultLibrary": [
+                  "support.function.ts"
+               ]
+            }
+         },
+         {
+            "language": "sql-torx",
+            "scopes": {
+               "property": [
+                  "variable.other.property.ts"
+               ],
+               "property.readonly": [
+                  "variable.other.constant.property.ts"
+               ],
+               "variable": [
+                  "variable.other.readwrite.ts"
+               ],
+               "variable.readonly": [
+                  "variable.other.constant.object.ts"
+               ],
+               "function": [
+                  "entity.name.function.ts"
+               ],
+               "namespace": [
+                  "entity.name.type.module.ts"
+               ],
+               "variable.defaultLibrary": [
+                  "support.variable.ts"
+               ],
+               "function.defaultLibrary": [
+                  "support.function.ts"
+               ]
+            }
+         },
+         {
+            "language": "yaml-torx",
+            "scopes": {
+               "property": [
+                  "variable.other.property.ts"
+               ],
+               "property.readonly": [
+                  "variable.other.constant.property.ts"
+               ],
+               "variable": [
+                  "variable.other.readwrite.ts"
+               ],
+               "variable.readonly": [
+                  "variable.other.constant.object.ts"
+               ],
+               "function": [
+                  "entity.name.function.ts"
+               ],
+               "namespace": [
+                  "entity.name.type.module.ts"
+               ],
+               "variable.defaultLibrary": [
+                  "support.variable.ts"
+               ],
+               "function.defaultLibrary": [
+                  "support.function.ts"
+               ]
+            }
+         }
+      ]
+   },
+   "dependencies": {
+      "typescript": "^6.0.3"
    },
    "devDependencies": {
       "@types/node": "^24.19.5",
       "@types/vscode": "^1.46.0",
       "@vscode/vsce": "^4.1.1",
       "tm-grammars": "^1.34.0",
-      "typescript": "^6.0.3",
       "vscode-tmgrammar-test": "^0.1.3"
    }
 }

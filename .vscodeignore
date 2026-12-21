@@ -13,3 +13,10 @@ languages.json
 tsconfig.json
 .prettierrc
 .package-lock.json
+
+# Only the TypeScript compiler and its built-in types are needed
+node_modules/typescript/**
+!node_modules/typescript/package.json
+!node_modules/typescript/LICENSE.txt
+!node_modules/typescript/lib/typescript.js
+!node_modules/typescript/lib/lib*.d.ts

@@ -110,23 +110,23 @@
                "match": "(?<=@)include(?=\\()"
             },
             {
-               "name": "entity.name.function.torx",
-               "match": "[A-Za-z_$][\\w$]*(?=(?:\\?\\.)?\\()"
-            },
-            {
-               "name": "variable.other.property.torx",
-               "match": "(?<=\\.)[A-Za-z_$][\\w$]*"
-            },
-            {
-               "name": "variable.other.readwrite.torx",
-               "match": "[A-Za-z_$][\\w$]*"
-            },
-            {
-               "name": "punctuation.accessor.torx",
-               "match": "\\?\\.|\\."
+               "match": "(\\?\\.|\\.)?([A-Za-z_$][\\w$]*)(?=(?:\\?\\.)?\\()",
+               "captures": {
+                  "1": { "name": "punctuation.accessor.torx" },
+                  "2": { "name": "entity.name.function.torx" }
+               }
             },
             { "include": "#parentheses" },
-            { "include": "#square-brackets" }
+            { "include": "#square-brackets" },
+            { "include": "source.ts#this-literal" },
+            { "include": "source.ts#super-literal" },
+            { "include": "source.ts#boolean-literal" },
+            { "include": "source.ts#null-literal" },
+            { "include": "source.ts#undefined-literal" },
+            { "include": "source.ts#numericConstant-literal" },
+            { "include": "source.ts#support-objects" },
+            { "include": "source.ts#identifiers" },
+            { "include": "source.ts#punctuation-accessor" }
          ]
       },
       "parentheses": {

@@ -11,7 +11,7 @@
 @/      ^^^^^^^ entity.other.attribute-name.localname.xml
 @/               ^^^^ string.quoted.double.xml
 @/                   ^ keyword.control.torx
-@/                    ^^^^^ variable.other.readwrite.torx
+@/                    ^^^^^ variable.other.readwrite.ts
 @/                          ^^ keyword.control.torx
 @/                            ^^^^^ variable.other.readwrite.ts
 @/                                       ^ punctuation.definition.tag.xml - meta.embedded.expression.torx
@@ -24,10 +24,10 @@
 @/    ^^^ keyword.control.torx
          <circle cx="@page.height" r="@items[0].size" id='@format(x)' />
 @/        ^^^^^^ entity.name.tag.localname.xml
-@/                    ^^^^ variable.other.readwrite.torx
-@/                         ^^^^^^ variable.other.property.torx
+@/                    ^^^^ variable.other.object.ts
+@/                         ^^^^^^ variable.other.property.ts
 @/                                           ^ constant.numeric.decimal.ts
-@/                                              ^^^^ variable.other.property.torx
+@/                                              ^^^^ variable.other.property.ts
 @/                                                         ^^^^^^ entity.name.function.torx
       } else if (x) {
 @/    ^ keyword.control.torx
@@ -69,7 +69,7 @@
 @/                       ^^^^^^ support.type.primitive.ts
 @/                                          ^ keyword.control.torx
       <text>@text</text>
-@/           ^^^^ variable.other.readwrite.torx
+@/           ^^^^ variable.other.readwrite.ts
    }
 @/ ^ keyword.control.torx
 
@@ -77,8 +77,8 @@
 @/ ^^^^^^^^ keyword.control.torx
 @/          ^^^^^^^^^^^^^ string.quoted.double.ts
    <text>Hi @user?.name. Bye name@@domain.com</text>
-@/           ^^^^ variable.other.readwrite.torx
-@/                 ^^^^ variable.other.property.torx
+@/           ^^^^ variable.other.object.ts
+@/                 ^^^^ variable.other.object.property.ts
 @/                     ^ - meta.embedded.expression.torx
 @/                               ^^ constant.character.escape.torx
 @/                                           ^^ punctuation.definition.tag.xml

@@ -3,21 +3,21 @@
 {
    "name": "@name",
 @/  ^^^^ support.type.property-name.json
-@/           ^^^^ variable.other.readwrite.torx
+@/           ^^^^ variable.other.readwrite.ts
    "count": @items.length,
-@/           ^^^^^ variable.other.readwrite.torx
+@/           ^^^^^ variable.other.object.ts
    "items": [
       @for (const item of items) {
          { "id": @item.id, "ok": true },
 @/          ^^ support.type.property-name.json
-@/                ^^^^ variable.other.readwrite.torx
+@/                ^^^^ variable.other.object.ts
 @/                               ^^^^ constant.language.json
       }
    ],
    @if (author) {
       "author": "@author",
 @/     ^^^^^^ support.type.property-name.json
-@/                ^^^^^^ variable.other.readwrite.torx
+@/                ^^^^^^ variable.other.readwrite.ts
    }
    "end": 1
 @/  ^^^ support.type.property-name.json

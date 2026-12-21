@@ -2,15 +2,15 @@
 
 SELECT id, name FROM @table
 @/<------ keyword.other.DML.sql
-@/                    ^^^^^ variable.other.readwrite.torx
+@/                    ^^^^^ variable.other.readwrite.ts
 WHERE total < @(limit * 2) AND name = '@name'
 @/            ^^ keyword.control.torx
 @/              ^^^^^ variable.other.readwrite.ts
-@/                                      ^^^^ string.quoted.single.sql variable.other.readwrite.torx
+@/                                      ^^^^ string.quoted.single.sql variable.other.readwrite.ts
 @if (sort) {
    ORDER BY @sort
 @/ ^^^^^ keyword.other.DML.sql
-@/           ^^^^ variable.other.readwrite.torx
+@/           ^^^^ variable.other.readwrite.ts
 }
 LIMIT 10; -- done
 @/    ^^ constant.numeric.sql

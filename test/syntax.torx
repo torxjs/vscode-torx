@@ -4,12 +4,12 @@
 @/  ^ entity.name.tag.xml
 @/    ^^^^^ support.type.object.html-attribute
 @/                        ^^ string.quoted.single.ts
-@/                                          ^^^ variable.other.readwrite.torx
-@/                                                ^^^^^ variable.other.readwrite.torx
+@/                                          ^^^ variable.other.readwrite.ts
+@/                                                ^^^^^ variable.other.readwrite.ts
    @for (const item of items) {
       { "id": @item.id, "on": true }
 @/       ^^ string.quoted.double.text
-@/             ^^^^ variable.other.readwrite.torx
+@/             ^^^^ variable.other.object.ts
 @/                            ^^^^ constant.language.json
    }
 @/ ^ keyword.control.torx

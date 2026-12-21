@@ -2,6 +2,7 @@ import * as vscode from "vscode";
 
 import { EmbeddedFormatter } from "./embedded-formatter.ts";
 import { type FormatOptions, formatTemplate } from "./format-template.ts";
+import { NAME_LEGEND, NameColorProvider } from "./name-colors.ts";
 
 /** Indentation carries meaning in these languages, so only their code blocks are formatted. */
 const INDENTED_LANGUAGES = ["yaml-torx"];
@@ -38,5 +39,13 @@ export function activate(context: vscode.ExtensionContext): void {
       },
    });
 
-   context.subscriptions.push(embeddedFormatter, formatter);
+   const nameColorProvider = new NameColorProvider();
+
+   const nameColors = vscode.languages.registerDocumentSemanticTokensProvider(
+      languageIds,
+      nameColorProvider,
+      NAME_LEGEND,
+   );
+
+   context.subscriptions.push(embeddedFormatter, formatter, nameColorProvider, nameColors);
 }

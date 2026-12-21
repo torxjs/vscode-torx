@@ -39,16 +39,21 @@ const NAME_PATTERN = /@[A-Za-z_$][\w$]*/y;
 const MEMBER_PATTERN = /\??\.[A-Za-z_$][\w$]*/y;
 const CALL_PATTERN = /(?:\?\.)?(?=[([])/y;
 
+export interface ParseOptions {
+   /** Read an unclosed block up to the end, for templates that are still being typed. */
+   allowsUnclosed?: boolean;
+}
+
 /**
  * Find the Torx syntax in a template, following the same rules as the Torx compiler.
- * Returns undefined when a bracket is never closed.
+ * Returns undefined when a bracket is never closed, unless that is allowed.
  */
-export function parseTorx(template: string): TorxNode[] | undefined {
-   return parseContent(template, 0, false)?.nodes;
+export function parseTorx(template: string, options: ParseOptions = {}): TorxNode[] | undefined {
+   return parseContent(template, 0, false, options)?.nodes;
 }
 
 /** Read template text up to the bracket that closes its block, or to the end when it is not in a block. */
-function parseContent(text: string, start: number, isBlock: boolean): Content | undefined {
+function parseContent(text: string, start: number, isBlock: boolean, options: ParseOptions): Content | undefined {
    const nodes: TorxNode[] = [];
    let depth = 0;
    let index = start;
@@ -57,13 +62,13 @@ function parseContent(text: string, start: number, isBlock: boolean): Content | 
       const char = text[index];
 
       if (char === "@") {
-         const node = parseNode(text, index);
+         const node = parseNode(text, index, options);
 
-         if (!node) return undefined;
+         if (!node && !options.allowsUnclosed) return undefined;
 
-         if (node.end > index + 1) nodes.push(node);
+         if (node && node.end > index + 1) nodes.push(node);
 
-         index = node.end;
+         index = node?.end ?? index + 1;
       } else {
          if (isBlock && char === "}" && depth === 0) return { nodes, end: index };
 
@@ -74,11 +79,11 @@ function parseContent(text: string, start: number, isBlock: boolean): Content | 
       }
    }
 
-   return isBlock ? undefined : { nodes, end: index };
+   return isBlock && !options.allowsUnclosed ? undefined : { nodes, end: index };
 }
 
 /** Read the Torx that starts at an `@` symbol. A symbol with no meaning ends right after itself. */
-function parseNode(text: string, start: number): TorxNode | undefined {
+function parseNode(text: string, start: number, options: ParseOptions): TorxNode | undefined {
    const next = text[start + 1];
 
    switch (next) {
@@ -97,32 +102,32 @@ function parseNode(text: string, start: number): TorxNode | undefined {
       }
    }
 
-   if (endOfMatch(CONTROL_PATTERN, text, start) !== undefined) return parseControl(text, start);
+   if (endOfMatch(CONTROL_PATTERN, text, start) !== undefined) return parseControl(text, start, options);
 
    const end = endOfExpression(text, start);
 
    return end === undefined ? undefined : { kind: "expression", start, end };
 }
 
-function parseControl(text: string, start: number): ControlNode | undefined {
+function parseControl(text: string, start: number, options: ParseOptions): ControlNode | undefined {
    const branches: Branch[] = [];
    let branchStart: number | undefined = start;
    let end = start;
 
    while (branchStart !== undefined) {
-      const branch = parseBranch(text, branchStart);
+      const branch = parseBranch(text, branchStart, options);
 
       if (!branch) return undefined;
 
       branches.push(branch);
-      end = branch.contentEnd + 1;
+      end = Math.min(branch.contentEnd + 1, text.length);
       branchStart = endOfMatch(CONTINUATION_PATTERN, text, end);
    }
 
    return { kind: "control", start, end, branches };
 }
 
-function parseBranch(text: string, start: number): Branch | undefined {
+function parseBranch(text: string, start: number, options: ParseOptions): Branch | undefined {
    const headerStart = text.slice(start).search(/[({]/) + start;
 
    if (headerStart < start) return undefined;
@@ -137,7 +142,7 @@ function parseBranch(text: string, start: number): Branch | undefined {
    if (openingBracket < 0) return undefined;
 
    const contentStart = openingBracket + 1;
-   const content = parseContent(text, contentStart, true);
+   const content = parseContent(text, contentStart, true, options);
 
    if (!content) return undefined;
 
