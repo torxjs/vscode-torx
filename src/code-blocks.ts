@@ -47,7 +47,7 @@ export function findCodeBlocks(template: string): CodeBlock[] {
 /**
  * Get the index just past the bracket that closes the one at `start`, reading the text as TypeScript.
  */
-function endOfBrackets(text: string, start: number): number | undefined {
+export function endOfBrackets(text: string, start: number): number | undefined {
    let depth = 0;
    let index = start;
 
@@ -118,14 +118,14 @@ function endOfTemplateLiteral(text: string, start: number): number | undefined {
    return undefined;
 }
 
-function endOfLine(text: string, start: number): number {
+export function endOfLine(text: string, start: number): number {
    const newline = text.indexOf("\n", start);
 
    return newline < 0 ? text.length : newline;
 }
 
 /** Torx comments nest, so `@* a @* b *@ c *@` is a single comment. */
-function endOfTorxComment(text: string, start: number): number {
+export function endOfTorxComment(text: string, start: number): number {
    let depth = 1;
    let index = start + 2;
 

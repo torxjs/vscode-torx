@@ -1,5 +1,6 @@
 import { type CodeBlock, findCodeBlocks } from "./code-blocks.ts";
 import { formatMarkup } from "./format-markup.ts";
+import { type FormatHtml, formatSvg } from "./format-svg.ts";
 
 /** Formats TypeScript. Resolves to undefined when the code cannot be formatted. */
 export type FormatCode = (code: string) => Promise<string | undefined>;
@@ -9,10 +10,12 @@ export interface FormatOptions {
    indent: string;
    /** Turn off when indentation outside code blocks carries meaning, as in YAML. */
    formatsMarkup: boolean;
+   /** Formats the tags of an SVG template. Leave out for other languages. */
+   formatHtml?: FormatHtml;
 }
 
 /**
- * Format a template: code blocks as TypeScript, and everything around them by its brackets and tags.
+ * Format a template: code blocks as TypeScript, SVG with an HTML formatter, and anything else by its brackets and tags.
  */
 export async function formatTemplate(
    template: string,
@@ -21,7 +24,7 @@ export async function formatTemplate(
 ): Promise<string> {
    const blocks = findCodeBlocks(template).filter((block) => isMultiline(template, block));
    const outline = replaceBlocks(template, blocks, (index) => placeholder(index));
-   const markup = options.formatsMarkup ? formatMarkup(outline, options.indent) : outline;
+   const markup = await formatOutline(outline, options);
 
    const code = await Promise.all(
       blocks.map(async (block, index) => {
@@ -35,6 +38,14 @@ export async function formatTemplate(
    );
 
    return blocks.reduce((result, _, index) => result.replace(placeholder(index), () => code[index]), markup);
+}
+
+async function formatOutline(outline: string, options: FormatOptions): Promise<string> {
+   if (!options.formatsMarkup) return outline;
+
+   const svg = options.formatHtml && (await formatSvg(outline, options.formatHtml));
+
+   return svg ?? formatMarkup(outline, options.indent);
 }
 
 function isMultiline(template: string, block: CodeBlock): boolean {

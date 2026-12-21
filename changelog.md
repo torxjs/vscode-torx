@@ -5,6 +5,7 @@
 - SVG, HTML, XML, JSON, SQL and YAML highlighting for files such as `page.html.torx`, with Torx syntax on top.
 - Code blocks are formatted with VS Code's TypeScript formatter, or with your default formatter for TypeScript if you have set one, such as Prettier.
 - Torx is the default formatter for its own file types, even when another formatter is the default for all files.
+- SVG templates are formatted with VS Code's HTML formatter, and follow your `html.format` settings.
 - YAML templates are formatted only inside code blocks, because their indentation carries meaning.
 - Highlight `@while`, `@try`, `catch`, `finally` and optional chaining.
 - Highlight escaped `@@` separately from other Torx syntax.

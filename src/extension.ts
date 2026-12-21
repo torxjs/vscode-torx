@@ -1,25 +1,33 @@
 import * as vscode from "vscode";
 
-import { formatTemplate } from "./format-template.ts";
-import { TypeScriptFormatter } from "./typescript-formatter.ts";
+import { EmbeddedFormatter } from "./embedded-formatter.ts";
+import { type FormatOptions, formatTemplate } from "./format-template.ts";
 
 /** Indentation carries meaning in these languages, so only their code blocks are formatted. */
 const INDENTED_LANGUAGES = ["yaml-torx"];
 
+const SVG_LANGUAGE = "svg-torx";
+
 export function activate(context: vscode.ExtensionContext): void {
    const { languages } = context.extension.packageJSON.contributes as { languages: { id: string }[] };
    const languageIds = languages.map((language) => language.id);
-   const typeScriptFormatter = new TypeScriptFormatter();
+   const embeddedFormatter = new EmbeddedFormatter();
 
    const formatter = vscode.languages.registerDocumentFormattingEditProvider(languageIds, {
       async provideDocumentFormattingEdits(document, options) {
          const text = document.getText();
          const template = text.replaceAll("\r\n", "\n");
          const indent = options.insertSpaces ? " ".repeat(options.tabSize) : "\t";
-         const formatsMarkup = !INDENTED_LANGUAGES.includes(document.languageId);
+         const isSvg = document.languageId === SVG_LANGUAGE;
 
-         const formatted = await formatTemplate(template, { indent, formatsMarkup }, (code) =>
-            typeScriptFormatter.format(code, document.uri, options),
+         const formatOptions: FormatOptions = {
+            indent,
+            formatsMarkup: !INDENTED_LANGUAGES.includes(document.languageId),
+            formatHtml: isSvg ? (html) => embeddedFormatter.formatHtml(html, document.uri, options) : undefined,
+         };
+
+         const formatted = await formatTemplate(template, formatOptions, (code) =>
+            embeddedFormatter.formatTypeScript(code, document.uri, options),
          );
 
          if (formatted === template) return [];
@@ -30,5 +38,5 @@ export function activate(context: vscode.ExtensionContext): void {
       },
    });
 
-   context.subscriptions.push(typeScriptFormatter, formatter);
+   context.subscriptions.push(embeddedFormatter, formatter);
 }
