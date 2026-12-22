@@ -18,6 +18,11 @@
          "name": "constant.character.escape.torx",
          "match": "@@"
       },
+      "escape-at-rule": {
+         "comment": "Used in CSS. Leaves the second @ to the CSS grammar, so @@media is colored as an at-rule.",
+         "name": "constant.character.escape.torx",
+         "match": "@(?=@[A-Za-z-])"
+      },
       "line-comment": {
          "name": "comment.line.torx",
          "match": "(@/).*",
@@ -53,7 +58,7 @@
          "patterns": [{ "include": "source.ts" }]
       },
       "function-block": {
-         "begin": "(@function)\\s+([A-Za-z_$][\\w$]*)",
+         "begin": "((?:(?<!@)|(?<=@@))@function)\\s+([A-Za-z_$][\\w$]*)",
          "beginCaptures": {
             "1": { "name": "keyword.control.torx" },
             "2": { "name": "entity.name.function.torx" }
@@ -69,7 +74,7 @@
       },
       "control-block": {
          "comment": "Stays open after a closing bracket when else, catch or finally follows on the same or the next line.",
-         "begin": "@(?:if|for|while|try)\\b",
+         "begin": "(?:(?<!@)|(?<=@@))@(?:if|for|while|try)\\b",
          "beginCaptures": {
             "0": { "name": "keyword.control.torx" }
          },
@@ -98,8 +103,9 @@
          "patterns": [{ "include": "$base" }, { "include": "#text-brackets" }]
       },
       "implicit-expression": {
+         "comment": "Skips an @ that follows a single @, because escape-at-rule leaves that one to CSS.",
          "name": "meta.embedded.expression.torx",
-         "begin": "@(?=[A-Za-z_$])",
+         "begin": "(?:(?<!@)|(?<=@@))@(?=[A-Za-z_$])",
          "beginCaptures": {
             "0": { "name": "keyword.control.torx" }
          },
@@ -149,7 +155,7 @@
       },
       "illegal": {
          "name": "invalid.illegal.unexpected-token.torx",
-         "match": "@"
+         "match": "(?:(?<!@)|(?<=@@))@"
       }
    }
 }

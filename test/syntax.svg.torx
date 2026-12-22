@@ -83,6 +83,47 @@
 @/                               ^^ constant.character.escape.torx
 @/                                           ^^ punctuation.definition.tag.xml
 
+   <style type="text/css">
+@/ ^ punctuation.definition.tag.xml
+@/  ^^^^^ entity.name.tag.localname.xml
+@/        ^^^^ entity.other.attribute-name.localname.xml
+      @@font-face {
+@/    ^ constant.character.escape.torx
+@/     ^^^^^^^^^^ keyword.control.at-rule.font-face.css
+         font-family: "Charm";
+@/       ^^^^^^^^^^^ support.type.property-name.css
+@/                     ^^^^^ string.quoted.double.css
+         src: url("@fontUrl("charm", 700)") format("woff2");
+@/            ^^^ support.function.url.css
+@/                 ^ keyword.control.torx
+@/                  ^^^^^^^ entity.name.function.torx
+@/                           ^^^^^ string.quoted.double.ts
+@/                                   ^^^ constant.numeric.decimal.ts
+@/                                       ^ string.quoted.double.css - meta.embedded.expression.torx
+@/                                          ^^^^^^ support.function.misc.css
+      }
+      @@media (min-width: @width) {
+@/    ^ constant.character.escape.torx
+@/     ^^^^^^ keyword.control.at-rule.media.css
+@/                         ^^^^^ variable.other.readwrite.ts
+         .label { fill: @color }
+@/        ^^^^^ entity.other.attribute-name.class.css
+@/                       ^^^^^ variable.other.readwrite.ts
+      }
+   </style>
+@/   ^^^^^ entity.name.tag.localname.xml
+   <style><![CDATA[ .label { fill: red } ]]></style>
+@/                           ^^^^ support.type.property-name.css
+@/                                            ^^^^^ entity.name.tag.localname.xml
+   <style href="a.css" />
+   <g />
+@/  ^ entity.name.tag.localname.xml
+   <text>@@name and @@@name</text>
+@/       ^^ constant.character.escape.torx
+@/         ^^^^ - meta.embedded.expression.torx
+@/                  ^^ constant.character.escape.torx
+@/                     ^^^^ variable.other.readwrite.ts
+
    <g /> @/ a line comment with @name
 @/       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.torx
    @* outer @* inner *@ still a comment *@ <g />

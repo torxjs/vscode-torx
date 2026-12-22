@@ -3,7 +3,59 @@
       "id": "svg",
       "name": "SVG",
       "scope": "text.xml.svg",
-      "grammar": "text.xml"
+      "grammar": "text.xml",
+      "embeddedLanguages": {
+         "source.css": "css"
+      },
+      "patterns": [
+         {
+            "comment": "The XML grammar treats the content of a style tag as plain text.",
+            "begin": "(<)(style)\\b(?![^>]*/>)",
+            "end": "(</)(style)\\s*(>)",
+            "captures": {
+               "1": {
+                  "name": "punctuation.definition.tag.xml"
+               },
+               "2": {
+                  "name": "entity.name.tag.localname.xml"
+               },
+               "3": {
+                  "name": "punctuation.definition.tag.xml"
+               }
+            },
+            "patterns": [
+               {
+                  "name": "meta.tag.xml",
+                  "begin": "\\G",
+                  "end": ">",
+                  "endCaptures": {
+                     "0": {
+                        "name": "punctuation.definition.tag.xml"
+                     }
+                  },
+                  "patterns": [
+                     {
+                        "include": "text.xml#tagStuff"
+                     }
+                  ]
+               },
+               {
+                  "contentName": "source.css",
+                  "begin": "(?<=>)",
+                  "end": "(?=</style)",
+                  "patterns": [
+                     {
+                        "name": "punctuation.definition.string.cdata.xml",
+                        "match": "<!\\[CDATA\\[|\\]\\]>"
+                     },
+                     {
+                        "include": "source.css"
+                     }
+                  ]
+               }
+            ]
+         }
+      ]
    },
    {
       "id": "html",

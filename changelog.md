@@ -10,6 +10,7 @@
 - Names in Torx code are colored by what they refer to, the same as in TypeScript files.
 - Highlight `@while`, `@try`, `catch`, `finally` and optional chaining.
 - Highlight escaped `@@` separately from other Torx syntax.
+- CSS highlighting inside `<style>` in SVG templates, and for escaped rules such as `@@media` and `@@font-face`.
 - Comment shortcuts use TypeScript comments inside code blocks.
 - Angle brackets are no longer colored as bracket pairs.
 - Requires VS Code 1.46 or later.

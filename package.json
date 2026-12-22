@@ -137,6 +137,7 @@
             "scopeName": "text.xml.svg.torx",
             "path": "./syntaxes/svg-torx.tmLanguage.json",
             "embeddedLanguages": {
+               "source.css": "css",
                "meta.embedded.block.torx": "typescript",
                "meta.embedded.expression.torx": "typescript"
             }

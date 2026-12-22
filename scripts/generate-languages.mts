@@ -63,18 +63,22 @@ const hostExtensions = (language: HostLanguage) => language.extensions ?? [`.${l
 
 function createGrammar(language: HostLanguage) {
    // Torx rules win over the host language, except inside TypeScript and Torx comments.
-   const selector = [
-      `L:${scopeName(language)}`,
-      "meta.embedded.block.torx",
-      "meta.embedded.expression.torx",
-      "comment.block.torx",
-   ].join(" - ");
+   const createSelector = (scope: string) =>
+      [`L:${scope}`, "meta.embedded.block.torx", "meta.embedded.expression.torx", "comment.block.torx"].join(" - ");
+
+   const hasCss = "source.css" in (language.embeddedLanguages ?? {});
+
+   // The first match wins, so this one comes before the general rules.
+   const cssInjections = hasCss
+      ? { [createSelector(`${scopeName(language)} source.css`)]: { patterns: [{ include: "source.torx#escape-at-rule" }] } }
+      : {};
 
    return {
       name: `${language.name} (Torx)`,
       scopeName: scopeName(language),
       injections: {
-         [selector]: { patterns: [{ include: "source.torx" }] },
+         ...cssInjections,
+         [createSelector(scopeName(language))]: { patterns: [{ include: "source.torx" }] },
       },
       patterns: [...(language.patterns ?? []), { include: language.grammar }],
    };

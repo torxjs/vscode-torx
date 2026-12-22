@@ -8,7 +8,8 @@
 @/                          ^^^^ variable.other.property.ts
    }
    @@media print { a { color: red } }
-@/ ^^ constant.character.escape.torx
+@/ ^ constant.character.escape.torx
+@/  ^^^^^^ keyword.control.at-rule.media.css
 @/                            ^^^ support.constant.color.w3c-standard-color-name.css
 </style>
 <ul class="list @tone">
